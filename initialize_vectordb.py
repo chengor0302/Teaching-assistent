@@ -34,20 +34,20 @@ def main():
     documents = load_documents_from_folder(documents_folder)
 
     if not documents:
-        print("\nNo PDF documents found in the documents folder!")
+        print("\nNo PDF documents found in documents folder!")
         print("Please add PDF files to the 'documents/' folder and try again.")
         return
 
     print(f"Loaded {len(documents)} document pages")
 
     # Chunk documents
-    print("\nChunking documents...")
+    print("\nSplitting documents into chunks...")
     chunks = chunk_data(documents, chunk_size=512, chunk_overlap=50)
     print(f"Created {len(chunks)} chunks")
 
     # Create vector store
     print("\nCreating ChromaDB vector store...")
-    print("(This may take a few minutes depending on the amount of documents)")
+    print("(This may take a few minutes depending on the number of documents)")
 
     try:
         vector_store = create_embeddings_chroma(chunks, persist_directory='./chromadb')
@@ -56,14 +56,14 @@ def main():
         print(f"✓ Vector store location: ./chromadb")
 
         # Test the vector store
-        print("\nTesting vector store with a sample query...")
+        print("\nTesting vector store with sample query...")
         test_query = "mathematics"
         results = vector_store.similarity_search(test_query, k=2)
         print(f"✓ Found {len(results)} relevant chunks for query '{test_query}'")
 
         print("\n" + "=" * 60)
-        print("Initialization complete!")
-        print("You can now use the Class Description Generator in the app.")
+        print("Initialization completed!")
+        print("You can now use the class description generator in the application.")
         print("=" * 60)
 
     except Exception as e:

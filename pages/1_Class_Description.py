@@ -7,16 +7,16 @@ from utils.llm_config import get_sonnet_llm
 from utils.vector_store import load_embeddings_chroma
 
 st.set_page_config(
-    page_title="Class Description Generator",
+    page_title="מחולל תיאורי שיעור",
     page_icon="🎓",
     layout="wide"
 )
 
-st.title("🎓 Class Description Generator")
+st.title("🎓 מחולל תיאורי שיעור")
 
 st.markdown("""
-Generate comprehensive class descriptions based on your educational materials.
-The system retrieves relevant information from your document collection and uses Claude 3.5 Sonnet to create detailed descriptions.
+צור תיאורי שיעור מקיפים המבוססים על חומרי הלימוד שלך.
+המערכת מאחזרת מידע רלוונטי מאוסף המסמכים שלך ומשתמשת ב-Claude 3.5 Sonnet ליצירת תיאורים מפורטים.
 """)
 
 # Check if ChromaDB exists
@@ -25,19 +25,19 @@ chromadb_exists = os.path.exists(chromadb_path) and os.path.isdir(chromadb_path)
 
 if not chromadb_exists:
     st.warning("""
-    **ChromaDB not found!**
+    **ChromaDB לא נמצא!**
 
-    Please add your educational documents to the `documents/` folder and run the setup to create the vector database.
-    You can do this by adding PDF files to the documents folder and running the initialization script.
+    אנא הוסף את מסמכי הלימוד שלך לתיקייה `documents/` והרץ את תסריט ההגדרה כדי ליצור את מסד הנתונים הווקטורי.
+    ניתן לעשות זאת על ידי הוספת קבצי PDF לתיקיית המסמכים והרצת תסריט האתחול.
     """)
 else:
-    st.success("Vector database loaded successfully!")
+    st.success("מסד נתונים ווקטורי נטען בהצלחה!")
 
 # Button to reveal input
 if 'show_input' not in st.session_state:
     st.session_state.show_input = False
 
-if st.button("Create Class Description", type="primary"):
+if st.button("צור תיאור שיעור", type="primary"):
     st.session_state.show_input = True
 
 if st.session_state.show_input:
@@ -45,27 +45,27 @@ if st.session_state.show_input:
 
     # Subject input
     subject = st.text_input(
-        "Enter the subject or topic:",
-        placeholder="e.g., Linear Algebra, Calculus, Machine Learning, etc.",
-        help="Enter the subject for which you want to generate a class description"
+        "הזן את הנושא או הנושא המבוקש:",
+        placeholder="לדוגמה: אלגברה לינארית, חשבון אינפיניטסימלי, למידת מכונה וכו'",
+        help="הזן את הנושא שעבורו ברצונך ליצור תיאור שיעור"
     )
 
     # Additional context (optional)
     additional_context = st.text_area(
-        "Additional context (optional):",
-        placeholder="Any specific aspects you want to focus on...",
-        help="Provide any additional context or specific requirements for the class description"
+        "הקשר נוסף (אופציונלי):",
+        placeholder="כל היבט ספציפי שתרצה להתמקד בו...",
+        help="ספק כל הקשר נוסף או דרישות ספציפיות לתיאור השיעור"
     )
 
     # Generate button
-    if st.button("Generate Description", type="secondary"):
+    if st.button("צור תיאור", type="secondary"):
         if not subject:
-            st.error("Please enter a subject!")
+            st.error("אנא הזן נושא!")
         elif not chromadb_exists:
-            st.error("ChromaDB not initialized. Please add documents and run the setup first.")
+            st.error("ChromaDB לא אותחל. אנא הוסף מסמכים והרץ את ההגדרה תחילה.")
         else:
             try:
-                with st.spinner("Generating class description..."):
+                with st.spinner("מייצר תיאור שיעור..."):
                     # Load vector store
                     vector_store = load_embeddings_chroma(persist_directory=chromadb_path)
 
@@ -76,24 +76,24 @@ if st.session_state.show_input:
                     )
 
                     # Create prompt template
-                    prompt = PromptTemplate.from_template("""You are an expert educator tasked with creating a comprehensive class description.
+                    prompt = PromptTemplate.from_template("""אתה מחנך מומחה המופקד על יצירת תיאור שיעור מקיף.
 
-Based on the following context from educational materials, create a detailed class description for: {subject}
+בהתבסס על ההקשר הבא מחומרי לימוד, צור תיאור שיעור מפורט עבור: {subject}
 
-Context:
+הקשר:
 {context}
 
-Additional requirements:
+דרישות נוספות:
 {additional_context}
 
-Please provide a well-structured class description that includes:
-1. Course overview and objectives
-2. Key topics and concepts covered
-3. Learning outcomes
-4. Prerequisites (if applicable)
-5. Teaching methodology
+אנא ספק תיאור שיעור מובנה היטב הכולל:
+1. סקירת קורס ומטרות
+2. נושאים ומושגי מפתח המכוסים
+3. תוצאות למידה
+4. דרישות קדם (במידת הצורך)
+5. מתודולוגיית הוראה
 
-Class Description:""")
+תיאור השיעור:""")
 
                     # Get LLM
                     llm = get_sonnet_llm()
@@ -119,35 +119,35 @@ Class Description:""")
 
                     # Display result
                     st.divider()
-                    st.subheader("Generated Class Description")
+                    st.subheader("תיאור השיעור שנוצר")
                     st.markdown(result)
 
                     # Download button
                     st.download_button(
-                        label="Download Description",
+                        label="הורד תיאור",
                         data=result,
                         file_name=f"{subject.replace(' ', '_')}_description.txt",
                         mime="text/plain"
                     )
 
             except Exception as e:
-                st.error(f"An error occurred: {str(e)}")
-                st.info("Make sure your AWS credentials are configured correctly and you have access to Bedrock.")
+                st.error(f"אירעה שגיאה: {str(e)}")
+                st.info("וודא שאישורי AWS שלך מוגדרים נכון ושיש לך גישה ל-Bedrock.")
 
 st.divider()
 
 # Instructions section
-with st.expander("How to use this tool"):
+with st.expander("כיצד להשתמש בכלי זה"):
     st.markdown("""
-    1. Click the **"Create Class Description"** button
-    2. Enter the subject or topic you want a class description for
-    3. Optionally add any additional context or specific requirements
-    4. Click **"Generate Description"** to create the class description
-    5. The system will retrieve relevant information from your documents and generate a comprehensive description
-    6. You can download the generated description using the download button
+    1. לחץ על כפתור **"צור תיאור שיעור"**
+    2. הזן את הנושא או הנושא שעבורו אתה רוצה תיאור שיעור
+    3. אופציונלי: הוסף כל הקשר נוסף או דרישות ספציפיות
+    4. לחץ על **"צור תיאור"** כדי ליצור את תיאור השיעור
+    5. המערכת תאחזר מידע רלוונטי מהמסמכים שלך ותייצר תיאור מקיף
+    6. אתה יכול להוריד את התיאור שנוצר באמצעות כפתור ההורדה
 
-    **Note:** Make sure you have:
-    - Added PDF documents to the `documents/` folder
-    - Initialized the ChromaDB vector database
-    - Configured your AWS credentials in the `.env` file
+    **שים לב:** וודא שיש לך:
+    - מסמכי PDF נוספו לתיקייה `documents/`
+    - מסד נתונים ווקטורי ChromaDB אותחל
+    - אישורי AWS מוגדרים בקובץ `.env`
     """)

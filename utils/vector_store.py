@@ -22,7 +22,7 @@ def load_document(file_path: str) -> List[Document]:
         loader = PyPDFLoader(file_path)
         return loader.load()
     else:
-        raise ValueError(f"Unsupported file type: {extension}")
+        raise ValueError(f"סוג קובץ לא נתמך: {extension}")
 
 def chunk_data(documents: List[Document], chunk_size: int = 512, chunk_overlap: int = 50) -> List[Document]:
     """
@@ -98,6 +98,6 @@ def load_documents_from_folder(folder_path: str) -> List[Document]:
                 documents = load_document(file_path)
                 all_documents.extend(documents)
             except Exception as e:
-                print(f"Error loading {filename}: {e}")
+                print(f"שגיאה בטעינת {filename}: {e}")
 
     return all_documents

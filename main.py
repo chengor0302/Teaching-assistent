@@ -1,25 +1,25 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Teaching Assistant",
+    page_title="עוזר הוראה",
     page_icon="📚",
     layout="wide"
 )
 
-st.title("📚 Teaching Assistant")
+st.title("📚 עוזר הוראה")
 
 st.markdown("""
-Welcome to the Teaching Assistant app! This application provides two powerful tools to help with educational tasks:
+ברוכים הבאים לאפליקציית עוזר ההוראה! אפליקציה זו מספקת שני כלים עוצמתיים לסיוע במשימות חינוכיות:
 
-### 🎓 Class Description Generator
-Generate comprehensive class descriptions based on educational materials. The system uses advanced RAG (Retrieval Augmented Generation) to create detailed, context-aware descriptions for any subject.
+### 🎓 מחולל תיאורי שיעור
+צור תיאורי שיעור מקיפים המבוססים על חומרי לימוד. המערכת משתמשת ב-RAG (Retrieval Augmented Generation) מתקדם ליצירת תיאורים מפורטים ומודעי הקשר לכל נושא.
 
-### ✅ Proof Examiner
-Evaluate mathematical proofs with AI assistance. Submit a reference proof and a student's proof to get detailed feedback on correctness, completeness, and clarity.
+### ✅ בוחן הוכחות
+הערך הוכחות מתמטיות בסיוע בינה מלאכותית. הגש הוכחת עזר והוכחת תלמיד כדי לקבל משוב מפורט על נכונות, שלמות ובהירות.
 
 ---
 
-👈 **Select a page from the sidebar to get started!**
+👈 **בחר דף מסרגל הצד כדי להתחיל!**
 """)
 
-st.info("Make sure to configure your AWS credentials in the .env file before using the app.")
+st.info("וודא שהגדרת את אישורי AWS בקובץ .env לפני השימוש באפליקציה.")

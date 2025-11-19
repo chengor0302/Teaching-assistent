@@ -9,6 +9,6 @@ def get_cohere_embeddings():
     Initialize Cohere embeddings via AWS Bedrock.
     """
     return BedrockEmbeddings(
-        model_id="cohere.embed-english-v3",
+        model_id="cohere.embed-multilingual-v3",
         region_name=os.getenv("AWS_REGION", "us-east-1")
     )
