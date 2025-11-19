@@ -1,10 +1,14 @@
 import streamlit as st
+from utils.rtl_config import inject_rtl_css
 
 st.set_page_config(
     page_title="עוזר הוראה",
     page_icon="📚",
     layout="wide"
 )
+
+# Inject RTL CSS for Hebrew support
+inject_rtl_css()
 
 st.title("📚 עוזר הוראה")
 

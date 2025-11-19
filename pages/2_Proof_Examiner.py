@@ -2,12 +2,16 @@ import streamlit as st
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from utils.llm_config import get_haiku_llm
+from utils.rtl_config import inject_rtl_css
 
 st.set_page_config(
     page_title="בוחן הוכחות",
     page_icon="✅",
     layout="wide"
 )
+
+# Inject RTL CSS for Hebrew support
+inject_rtl_css()
 
 st.title("✅ בוחן הוכחות")
 
@@ -97,26 +101,32 @@ if st.session_state.show_proof_input:
 
 7. **הצעות לשיפור**: ספק משוב בונה כיצד התלמיד יכול לשפר את ההוכחה שלו.
 
-8. **הערכה כוללת**: ספק הערכת סיכום וציון או דירוג מוצע.
+8. **הערכה כוללת**: ספק הערכת סיכום.
+
+9. **ציון סופי**: בסוף ההערכה, ספק ציון מספרי מ-0 עד 100.
+   - אם ההוכחה נכונה לחלוטין או קרובה מספיק להוכחה הנכונה (עם הבדלים קטנים שאינם משפיעים על התוצאה), תן ציון 100.
+   - אם יש שגיאות קלות או חוסרים קלים בבהירות אך ההיגיון נכון, תן ציון בין 80-95.
+   - אם יש בעיות משמעותיות אך יש גם אלמנטים נכונים, תן ציון בין 50-79.
+   - אם ההוכחה שגויה באופן מהותי, תן ציון מתחת ל-50.
+
+   הצג את הציון בפורמט הבא:
+   **ציון סופי: X/100**
 
 הערכה:""")
 
                     # Create chain
                     chain = prompt | llm | StrOutputParser()
 
-                    # Generate evaluation
-                    result = chain.invoke({
-                        "reference_proof": reference_proof,
-                        "student_proof": student_proof,
-                        "focus_areas": focus_areas
-                    })
-
-                    # Display result
+                    # Display result header
                     st.divider()
                     st.subheader("תוצאות הערכה")
 
-                    # Create tabs for different sections
-                    st.markdown(result)
+                    # Generate evaluation with streaming
+                    result = st.write_stream(chain.stream({
+                        "reference_proof": reference_proof,
+                        "student_proof": student_proof,
+                        "focus_areas": focus_areas
+                    }))
 
                     # Download button
                     st.download_button(

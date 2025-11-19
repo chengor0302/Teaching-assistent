@@ -5,12 +5,16 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 from utils.llm_config import get_sonnet_llm
 from utils.vector_store import load_embeddings_chroma
+from utils.rtl_config import inject_rtl_css
 
 st.set_page_config(
     page_title="מחולל תיאורי שיעור",
     page_icon="🎓",
     layout="wide"
 )
+
+# Inject RTL CSS for Hebrew support
+inject_rtl_css()
 
 st.title("🎓 מחולל תיאורי שיעור")
 
@@ -114,13 +118,12 @@ if st.session_state.show_input:
                         | StrOutputParser()
                     )
 
-                    # Generate description
-                    result = chain.invoke(subject)
-
-                    # Display result
+                    # Display result header
                     st.divider()
                     st.subheader("תיאור השיעור שנוצר")
-                    st.markdown(result)
+
+                    # Generate description with streaming
+                    result = st.write_stream(chain.stream(subject))
 
                     # Download button
                     st.download_button(
